@@ -4,7 +4,15 @@
 <nav id="games" aria-label="機種選択"></nav>
 <section class="toolbar"><div><small class="kicker">MATCH SELECT</small><h2>試合を選択</h2></div><select id="fixture" aria-label="試合を選択"></select></section>
 <section class="board"><div class="boardtop"><small class="kicker">REGULAR STAGE</small><span id="date"></span></div><div id="versus"></div></section>
-<div class="sheethead"><div><small class="kicker">PREDICTION SHEET</small><h2>予想シート</h2></div><button id="export">▧　画像で保存</button></div>
+<div class="sheethead"><div><small class="kicker">PREDICTION SHEET</small><h2>予想シート</h2></div><button id="export">
+  <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24"
+       fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+       stroke-linejoin="round" style="vertical-align: -0.22em; margin-inline-end: 0.45em">
+    <rect x="3" y="3" width="18" height="18" rx="2"/>
+    <circle cx="8.5" cy="8.5" r="1.5"/>
+    <path d="m21 15-5-5L5 21"/>
+  </svg>画像で保存
+</button></div>
 <div id="matches"></div><p id="status" role="status"></p>
 <footer><strong>BPL S6</strong>　選曲予想スタジオ<span>非公式ファンツール</span></footer></main>
 <dialog id="picker"><div class="dialoghead"><h2>自選曲を選択</h2><button aria-label="閉じる" id="close">×</button></div><p id="filterlabel"></p><input type="search" id="query" placeholder="曲名で検索" aria-label="曲名で検索"><div id="results"></div></dialog>
