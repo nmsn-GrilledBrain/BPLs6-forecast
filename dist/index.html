@@ -1,0 +1,11 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ff6327"><title>BPL S6 選曲予想スタジオ</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="bar"><div class="brand"><i aria-hidden="true">B</i> BPL <b>S6</b><span> / </span><small>PREDICTION STUDIO</small></div><a href="https://p.eagate.573.jp/game/bpl/season6/index.html" target="_blank" rel="noopener">大会公式サイト ↗</a></div></header>
+<main><section class="hero"><div class="heroart" aria-hidden="true"><i></i><b></b></div><div class="herotext"><small>BEMANI PRO LEAGUE <em></em> SEASON 6</small><h1>選曲予想スタジオ<span>.</span></h1><p>オーダーと選曲を予想して、あなたの予想をシェアしよう。</p></div></section>
+<nav id="games" aria-label="機種選択"></nav>
+<section class="toolbar"><div><small class="kicker">MATCH SELECT</small><h2>試合を選択</h2></div><select id="fixture" aria-label="試合を選択"></select></section>
+<section class="board"><div class="boardtop"><small class="kicker">REGULAR STAGE</small><span id="date"></span></div><div id="versus"></div></section>
+<div class="sheethead"><div><small class="kicker">PREDICTION SHEET</small><h2>予想シート</h2></div><button id="export">▧　画像で保存</button></div>
+<div id="matches"></div><p id="status" role="status"></p>
+<footer><strong>BPL S6</strong>　選曲予想スタジオ<span>非公式ファンツール</span></footer></main>
+<dialog id="picker"><div class="dialoghead"><h2>自選曲を選択</h2><button aria-label="閉じる" id="close">×</button></div><p id="filterlabel"></p><input type="search" id="query" placeholder="曲名で検索" aria-label="曲名で検索"><div id="results"></div></dialog>
+<script src="fixtures.js"></script><script src="catalog.js"></script><script src="export.js"></script><script src="app.js"></script></body></html>
