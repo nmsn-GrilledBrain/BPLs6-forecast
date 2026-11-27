@@ -136,7 +136,14 @@ window.exportPrediction = async function exportPrediction({ game, number, date, 
       y = block(String(match.fixed), margin + pad, y + 14, cardWidth - 2 * pad,
         25, 600, palette.gray, 35) + 10;
     }
-    // The card height depends on the measured titles and player names.
+    const note = match.note?.trim();
+    if (note) {
+      rect(margin, y, cardWidth, 2, palette.line);
+      label("備考", margin + pad, y + 15, 22, 700, palette.gray);
+      y = block(note, margin + pad, y + 47, cardWidth - 2 * pad,
+        27, 500, palette.ink, 37) + 13;
+    }
+    // The card height follows the measured content.
     const foreground = draw.splice(layersStart);
     rect(margin, cardY, cardWidth, y - cardY, palette.paper);
     rect(margin, cardY, cardWidth, headerEnd - cardY, palette.ink);
@@ -145,8 +152,11 @@ window.exportPrediction = async function exportPrediction({ game, number, date, 
     y += 25;
   }
   const height = Math.ceil(y + 15);
-  canvas.width = width;
-  canvas.height = height;
+  // Keep very long, multiline notes within a practical canvas size.
+  const scale = Math.min(1, 8000 / height);
+  canvas.width = Math.ceil(width * scale);
+  canvas.height = Math.ceil(height * scale);
+  ctx.scale(scale, scale);
   ctx.fillStyle = palette.page;
   ctx.fillRect(0, 0, width, height);
   draw.forEach(operation => operation());

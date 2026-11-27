@@ -33,6 +33,7 @@ function update(key, value) {
   } catch { $('status').textContent = 'このブラウザーでは下書きを保存できません。画像で保存してください。'; }
 }
 function matchName(i) { return ['1st','2nd','3rd','4th'][i] + ' match'; }
+const noteKey = index => index + '.note';
 function playerCount(i) { return (game === 'DDR' && i === 2 || game === 'SDVX' && i === 1) ? 2 : 1; }
 function songCount(i) { return game === 'SDVX' && i === 0 ? 5 : 1; }
 function condition(m) {
@@ -86,6 +87,15 @@ function render() {
     });
     card.append(heading,grid);
     if (game==='SDVX' && i===2) card.append(make('p','3曲目　初公開楽曲','fixed'));
+    const note = make('label', '備考（任意）', 'match-note');
+    const input = make('textarea');
+    input.rows = 3;
+    input.maxLength = 240;
+    input.placeholder = '第2・第3候補や予想の理由など（240文字まで）';
+    input.value = draft[noteKey(i)] || '';
+    input.addEventListener('input', () => update(noteKey(i), input.value));
+    note.append(input);
+    card.append(note);
     $('matches').append(card);
   });
 }
@@ -159,6 +169,7 @@ $('export').onclick = async () => {
       matches:fixture.matches[game].map((m,i)=>({
         label:matchName(i), condition:condition(m),
         fixed:game==='SDVX'&&i===2?'初公開楽曲':'',
+        note: draft[noteKey(i)] || '',
         sides:fixture.teams.map((t,s)=>({
           players:Array.from({length:playerCount(i)},(_,j)=>draft[[i,s,'p',j].join('.')]||''),
           songs:Array.from({length:songCount(i)},(_,j)=>draft[[i,s,'s',j].join('.')]||'')
